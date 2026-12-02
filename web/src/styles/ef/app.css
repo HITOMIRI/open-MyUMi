@@ -1,0 +1,796 @@
+/* MyUMi layouts and Ant Design surfaces. */
+
+html,
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+.app {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.app-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.app-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 80rem;
+  align-content: start;
+  gap: 1.25rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2rem) var(--ef-pad) 4rem;
+}
+
+.app-content > .ef-head,
+.app-content > .ef-lede,
+.app-content > .ef-empty {
+  margin: 0;
+}
+
+/* ---------- command bar ---------- */
+
+.ef-cmdbar .util {
+  margin-left: auto;
+}
+
+.ef-cmdbar .brand-icon {
+  display: block;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: none;
+  filter: drop-shadow(0 1px 3px rgb(4 10 30 / 0.38));
+}
+
+.ef-cmdbar .brand small {
+  align-self: flex-end;
+  padding-bottom: 0.15rem;
+  font-size: 0.55rem;
+  font-stretch: var(--ef-wider);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7DDDFB;
+}
+
+.ef-cmdbar .ef-seg {
+  border-color: rgb(125 221 251 / 0.35);
+  background: rgb(7 26 39 / 0.45);
+  color: #C9E5F4;
+}
+
+.ef-cmdbar .ef-seg label {
+  min-height: 30px;
+  padding: 0 0.72rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.ef-cmdbar .ef-seg label:hover {
+  background: var(--ef-header-hover);
+  color: var(--ef-header-ink);
+}
+
+.ef-cmdbar .ef-seg label:has(:checked) {
+  background: #EDF7FC;
+  color: #0B2233;
+}
+
+.ef-cmdbar .ef-seg label:has(:focus-visible) {
+  outline-color: var(--ef-header-signal);
+}
+
+.ef-cmdbar .ef-btn {
+  --fill: #1D435C;
+  --wipe: var(--ef-header-signal);
+  border: 1px solid #5C8AA5;
+  color: #EDF7FC;
+}
+
+.ef-cmdbar .ef-btn:is(:hover, :focus-visible) {
+  color: var(--ef-header-on-signal);
+}
+
+.util-email {
+  max-width: 18rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.m-title {
+  display: none;
+}
+
+.m-more {
+  display: none;
+}
+
+.more-theme {
+  padding: 0.75rem var(--ef-pad);
+  border-top: 1px solid var(--ef-rule);
+}
+
+.more-email {
+  margin: 0;
+  padding: 0.75rem var(--ef-pad);
+  border-top: 1px solid var(--ef-rule);
+}
+
+/* ---------- shared page parts ---------- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+.toolbar-end {
+  margin-left: auto;
+}
+
+.toolbar-note {
+  align-self: center;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.picker {
+  min-width: 11rem;
+  max-width: 15rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.acts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.empty-frame {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--ef-rule);
+  background: var(--ef-hatch);
+}
+
+.empty-frame .ef-empty {
+  margin: 0;
+}
+
+.load-more {
+  justify-content: center;
+}
+
+.only-mobile {
+  display: none;
+}
+
+/* ---------- readout band ---------- */
+
+.readout-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 0 2.5rem;
+}
+
+.readout-band > h2 {
+  grid-column: 1 / -1;
+}
+
+.readout-band .ef-figs {
+  align-self: center;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.readout-band .ef-ledger {
+  border-top: 0;
+}
+
+.ef-figs b {
+  font-size: clamp(1.65rem, 7.5vw, 2.4rem);
+}
+
+/* ---------- records ---------- */
+
+.name-meta {
+  margin-left: 0.6rem;
+}
+
+.rating-cell {
+  color: var(--ef-ink);
+  font-weight: 700;
+}
+
+.ef-table td.nowrap {
+  white-space: nowrap;
+}
+
+/* ---------- overview ---------- */
+
+.sector-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+}
+
+/* ---------- cards ---------- */
+
+.card-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-line b {
+  font-size: 1rem;
+}
+
+/* ---------- dialogs ---------- */
+
+/* Keep the panel rail inside the dialog and scroll tall content in the panel. */
+.ef-dialog {
+  max-height: calc(100dvh - 2 * var(--ef-pad));
+  overflow: hidden;
+}
+
+.ef-dialog > .ef-panel {
+  max-height: inherit;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.qr-dialog {
+  width: min(46rem, calc(100% - 2 * var(--ef-pad)));
+}
+
+/* The QR column is measured in rem but a QR symbol is drawn at a pixel pitch,
+   so the two disagree as soon as the browser's default font size is not 16px.
+   The layout therefore asks the plate how wide it is (container query) instead
+   of asking the viewport. */
+.qr-dialog > .ef-panel {
+  container-type: inline-size;
+}
+
+.qr-body {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+/* the card UID and the countdown are long tokens: break rather than overflow */
+.qr-body .ef-field {
+  overflow-wrap: anywhere;
+}
+
+/* the white quiet zone is what a QR code needs to be scannable: functional, not decoration */
+.qr-code {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--ef-rule);
+  background: #fff;
+}
+
+.qr-code img,
+.qr-code svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* below this width the code and the copy stop fitting side by side: stack */
+@container (max-width: 34rem) {
+  .qr-body {
+    grid-template-columns: 1fr;
+  }
+
+  .qr-code {
+    width: min(18rem, 100%);
+    margin-inline: auto;
+  }
+}
+
+.qr-side {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+/* ---------- sign-in pages ---------- */
+
+.auth-page {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  flex: 1;
+  min-height: calc(100dvh - 4rem);
+  padding: clamp(1.5rem, 4vw, 3rem) var(--ef-pad);
+}
+
+.auth-card {
+  position: relative;
+  width: min(100%, 26.5rem);
+  padding: 2rem 2.25rem 1.75rem;
+  background: var(--ef-panel);
+  border: 1px solid var(--ef-rule);
+  box-shadow:
+    0 22px 48px -26px rgb(16 40 58 / 0.2),
+    0 2px 8px -2px rgb(16 40 58 / 0.06);
+}
+
+:root[data-theme='dark'] .auth-card {
+  box-shadow:
+    0 26px 56px -22px rgb(2 8 15 / 0.72),
+    0 2px 10px -2px rgb(2 8 15 / 0.45);
+}
+
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 3px;
+  background: var(--ef-rail);
+  pointer-events: none;
+}
+
+.auth-card::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(-45deg, var(--ef-signal) 0 50%, transparent 50%);
+  pointer-events: none;
+}
+
+.auth-head {
+  position: relative;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--ef-rule);
+}
+
+.auth-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--ef-signal);
+}
+
+.auth-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.auth-meta > :first-child {
+  color: var(--ef-azure);
+}
+
+.auth-net-tag {
+  opacity: 0.65;
+}
+
+.auth-title {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ef-ink);
+}
+
+.auth-lede {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+}
+
+.auth-body {
+  min-width: 0;
+}
+
+.auth-status {
+  display: grid;
+  gap: 1rem;
+}
+
+.auth-form {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.auth-form .ant-form-item {
+  margin-bottom: 1.05rem;
+}
+
+.auth-form .ant-form-item-label {
+  padding-bottom: 0.35rem;
+}
+
+.auth-form .ant-form-item-label > label {
+  color: var(--ef-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.auth-form .ant-input,
+.auth-form .ant-input-affix-wrapper {
+  min-height: 42px;
+  padding-inline: 0.8rem;
+  background: #F7FBFE;
+  border-color: var(--ef-rule);
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+:root[data-theme='dark'] .auth-form .ant-input,
+:root[data-theme='dark'] .auth-form .ant-input-affix-wrapper {
+  background: #0E212E;
+}
+
+.auth-form .ant-input-affix-wrapper .ant-input {
+  min-height: auto;
+  padding-inline: 0;
+  background: transparent;
+}
+
+.auth-form .ant-input:focus,
+.auth-form .ant-input-affix-wrapper-focused {
+  background: var(--ef-panel);
+  border-color: var(--ef-azure);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ef-signal) 26%, transparent) !important;
+}
+
+.auth-form .ef-notice {
+  margin-bottom: 1rem;
+}
+
+.auth-submit {
+  height: 44px !important;
+  margin-top: 0.35rem;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+  transition: background-color 0.18s var(--ef-mech), color 0.18s var(--ef-mech) !important;
+}
+
+.auth-submit:hover:not(:disabled) {
+  background: var(--ef-signal) !important;
+  border-color: var(--ef-signal) !important;
+  color: var(--ef-on-signal) !important;
+}
+
+.auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ef-rule);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.auth-footer:has(> :only-child) {
+  justify-content: center;
+}
+
+.auth-footer a {
+  color: var(--ef-ink-2);
+  transition: color 0.15s;
+}
+
+.auth-footer a:hover {
+  color: var(--ef-azure);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- antd overrides (tokens do most of the work) ---------- */
+
+.ant-btn {
+  box-shadow: none;
+}
+
+.ant-modal .ant-modal-content {
+  padding: 1.25rem;
+  border: 1px solid var(--ef-rule);
+  border-top: 3px solid var(--ef-signal);
+  box-shadow: none;
+}
+
+.ant-modal .ant-modal-header {
+  background: transparent;
+}
+
+.ant-modal .ant-modal-title {
+  font-weight: 800;
+}
+
+.ant-message .ant-message-notice-content {
+  border-inline-start: 6px solid var(--ef-signal);
+}
+
+.ant-table {
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.ant-table-thead > tr > th {
+  font-size: 0.7rem;
+  font-stretch: var(--ef-wider);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ant-select-selector,
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-picker,
+.ant-segmented,
+.ant-tag,
+.ant-card,
+.ant-switch,
+.ant-dropdown-menu,
+.ant-select-dropdown,
+.ant-message-notice-content,
+.ant-popover-inner,
+.ant-pagination-item,
+.ant-pagination-prev,
+.ant-pagination-next,
+.ant-drawer-content {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Match the square switch to the rest of the controls. */
+.ant-switch {
+  min-width: 44px;
+  height: 24px;
+}
+
+.ant-switch .ant-switch-handle::before {
+  border-radius: 0 !important;
+}
+
+/* the table header is a wide full-width rule, not per-column dividers */
+.ant-table-thead > tr > th::before {
+  display: none !important;
+}
+
+.ant-form-item-label > label {
+  font-size: var(--ef-t-field);
+  font-weight: 600;
+}
+
+.ant-spin {
+  color: var(--ef-ink-2);
+}
+
+/* antd declares scrollbar-color on .ant-table and it inherits down to the
+   scrolling boxes. Chromium ignores every ::-webkit-scrollbar rule once it sees
+   a non-auto scrollbar-color, which put the stock 15px bar back inside tables.
+   Handing these boxes back to auto is what lets the project's 8px bar apply. */
+.ant-table,
+.ant-table-content,
+.ant-table-body {
+  scrollbar-color: auto !important;
+  scrollbar-width: auto !important;
+}
+
+/* ---------- phone ---------- */
+
+@media (min-width: 768px) {
+  .ef-tabbar {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .hide-md {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .ef-cmdbar {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0 0.75rem;
+  }
+
+  .ef-cmdbar nav,
+  .ef-cmdbar:not(.is-auth) .util {
+    display: none;
+  }
+
+  .ef-cmdbar.is-auth .util {
+    margin-left: auto;
+  }
+
+  .ef-cmdbar.is-auth .ef-seg label {
+    padding: 0 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  .ef-cmdbar .brand {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0 0.55rem;
+    line-height: 1.2;
+  }
+
+  .ef-cmdbar .brand small {
+    padding: 0;
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .ef-cmdbar .brand-icon,
+  .ef-cmdbar .seal {
+    grid-row: span 2;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .ef-cmdbar .m-title {
+    display: inline;
+    margin-left: 0.25rem;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ef-cmdbar .m-more {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .app:has(.ef-tabbar) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .app-content {
+    gap: 1rem;
+    padding-inline: 1rem;
+    padding-bottom: 2rem;
+  }
+
+  .hide-sm {
+    display: none;
+  }
+
+  .toolbar {
+    align-items: flex-end;
+  }
+
+  .toolbar-end {
+    margin-left: 0;
+  }
+
+  .toolbar-note {
+    display: none;
+  }
+
+  .picker {
+    max-width: none;
+  }
+
+  .only-mobile {
+    display: block;
+  }
+
+  .only-desktop {
+    display: none;
+  }
+
+  .readout-band {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .ef-ledger > li {
+    flex-wrap: wrap;
+    gap: 0.2rem 0.75rem;
+  }
+
+  .ef-ledger > li > :first-child {
+    white-space: nowrap;
+  }
+
+  .ef-rows > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .ef-rows .acts {
+    justify-content: flex-start;
+  }
+
+  .auth-card {
+    padding: 1.5rem 1.35rem 1.35rem;
+  }
+}
+
+/* ---------- scrollbars ----------
+   A stock scrollbar is 17px of grey with arrow buttons and reads as a different
+   product. Every scroller gets an 8px ink thumb instead; it is coloured from
+   --ef-ink, so dark mode inverts on its own.
+
+   Only the ::-webkit-* family is used on purpose: Chromium drops these rules
+   the moment it sees a non-auto scrollbar-width / scrollbar-color, which would
+   put the stock bar straight back. */
+:root {
+  --ef-scroll: color-mix(in srgb, var(--ef-ink) 30%, transparent);
+  --ef-scroll-strong: color-mix(in srgb, var(--ef-ink) 55%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ef-scroll);
+  background-clip: content-box;
+  border: 1px solid transparent;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--ef-scroll-strong);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}

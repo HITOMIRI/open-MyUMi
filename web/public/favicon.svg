@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <clipPath id="myumi-m-inner">
+      <polygon points="83.6,375.0 165.6,137.0 221.6,137.0 256.1,261.1 376.1,137.0 425.4,137.0 343.4,375.0 299.6,375.0 364.6,186.4 240.0,319.0 219.5,319.0 191.2,189.9 127.4,375.0" />
+    </clipPath>
+  </defs>
+
+  <!-- Crisp white rounded squircle app icon base (matches packaged HitomiriIcon.png) -->
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="#FFFFFF" />
+
+  <!-- Top-left sunny-yellow accent triangle -->
+  <polygon points="80,118 136,118 73,184" fill="#FEE204" />
+
+  <!-- Bottom-right pop-pink accent triangle -->
+  <polygon points="376,394 432,394 438,328" fill="#FB2980" />
+
+  <!-- Bold midnight-navy outer silhouette (uniform 19px walls, zero miter artifacts) -->
+  <polygon points="57.0,394.0 152.0,118.0 236.0,118.0 265.5,224.0 368.0,118.0 452.0,118.0 357.0,394.0 273.0,394.0 317.7,264.0 248.2,338.0 204.2,338.0 187.1,260.0 141.0,394.0" fill="#040A1E" />
+
+  <!-- Pure white inner body -->
+  <polygon points="83.6,375.0 165.6,137.0 221.6,137.0 256.1,261.1 376.1,137.0 425.4,137.0 343.4,375.0 299.6,375.0 364.6,186.4 240.0,319.0 219.5,319.0 191.2,189.9 127.4,375.0" fill="#FFFFFF" />
+
+  <!-- Parallel luminous sky-cyan diagonal wedges inside lower legs -->
+  <g clip-path="url(#myumi-m-inner)">
+    <polygon points="74,380 180,276 180,380" fill="#00C4FB" />
+    <polygon points="292,380 398,276 398,380" fill="#00C4FB" />
+  </g>
+</svg>

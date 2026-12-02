@@ -1,0 +1,24 @@
+{
+  "name": "open-myumi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "build": "npm run build -w @myumi/shared && npm run build -w @myumi/web && npm run build -w @myumi/server",
+    "package:release": "npm run build && node tools/package-release.mjs production",
+    "package:uat": "npm run build && node tools/package-release.mjs uat",
+    "dev": "npm run build -w @myumi/shared && concurrently -k \"npm run dev -w @myumi/server\" \"npm run dev -w @myumi/web\"",
+    "test": "npm run test -w @myumi/shared && npm run test -w @myumi/server && npm run test -w @myumi/web",
+    "typecheck": "npm run build -w @myumi/shared && npm run typecheck -w @myumi/server && npm run typecheck -w @myumi/web",
+    "db:generate": "npm run db:generate -w @myumi/server",
+    "db:migrate": "npm run db:migrate -w @myumi/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

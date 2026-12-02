@@ -1,0 +1,21 @@
+/* Saira is self-hosted from the endfield-ui skill. SIL Open Font License 1.1;
+   the licence ships beside the font at src/assets/fonts/Saira-OFL.txt.
+   Variable axes (read from the fvar table): wght 100-900, wdth 50-125. */
+@font-face {
+  font-family: 'Saira Variable';
+  src: url('../../assets/fonts/Saira.ttf') format('truetype');
+  font-weight: 100 900;
+  font-stretch: 50% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The kit pairs a wide geometric Latin face with a Chinese sans. Saira is
+   bundled; the Chinese side is the system CJK face, because a full Noto Sans
+   SC webfont is 5-10 MB and this is a console people open for a minute. */
+:root {
+  --ef-font-ui:
+    'Saira Variable', 'Saira', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei',
+    'Noto Sans SC', sans-serif;
+  --ef-font-text: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+}

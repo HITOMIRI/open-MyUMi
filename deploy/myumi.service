@@ -1,0 +1,22 @@
+[Unit]
+Description=MyUMi API and website
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=myumi
+Group=myumi
+WorkingDirectory=/opt/myumi
+EnvironmentFile=/etc/myumi/myumi.env
+ExecStart=/usr/bin/node /opt/myumi/server/dist/index.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/myumi
+
+[Install]
+WantedBy=multi-user.target

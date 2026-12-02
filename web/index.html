@@ -1,0 +1,39 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-ef-cut="standard"
+  data-ef-density="standard"
+  data-ef-motion="full"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F2F9FD" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1824" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <title>MyUMi · HITOMIRI Net</title>
+    <script>
+      (function () {
+        var mode;
+        try {
+          mode = localStorage.getItem('myumi-theme-mode');
+        } catch (error) {}
+        var dark =
+          mode === 'dark' ||
+          (mode !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+          meta.content = dark ? '#0B1824' : '#F2F9FD';
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
